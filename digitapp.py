@@ -7,7 +7,7 @@ from tensorflow.keras.models import load_model
 # Raw string (r) use karein taake backslashes (\) error na dein
 @st.cache_resource
 def get_model():
-    model_path = r'D:\OneDrive - Religiousif\Python\Assignments\Streamlit web interface for the Handwritten Digit Recognition model 4th Project\digit_recognizer_ai_model.h5'
+    model_path = 'digit_recognizer_ai_model.h5'
     # Model load karein
     return load_model(model_path)
 model = get_model()
@@ -29,4 +29,5 @@ if uploaded_file is not None:
     prediction = model.predict(image_array)
     predicted_digit = np.argmax(prediction)
     st.write(f"The predicted digit is: **{predicted_digit}**")
+
 
